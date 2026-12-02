@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhelo el Cafetazo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="phone" id="phone">
+
+  <!-- 01 Bienvenida -->
+  <section class="screen active" id="welcome">
+    <div class="center">
+      <div class="logo"><i class="ti ti-tools-kitchen-2"></i></div>
+      <h1>Anhelo el Cafetazo</h1>
+      <p class="muted">Comida casera, café y momentos especiales</p>
+    </div>
+    <button class="btn" data-go="intro">Comenzar</button>
+    <button class="btn ghost" data-go="multimedia"><i class="ti ti-player-play"></i> Conoce nuestra marca</button>
+    <button class="btn ghost" data-go="login">Ya tengo cuenta</button>
+  </section>
+
+  <!-- 02 Introducción -->
+  <section class="screen" id="intro">
+    <div class="center" id="introBody"></div>
+    <button class="btn" id="introNext">Siguiente</button>
+    <button class="link" data-go="login">Omitir</button>
+  </section>
+
+  <!-- 03 Inicio de sesión -->
+  <section class="screen" id="login">
+    <button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button>
+    <h2>Hola de nuevo</h2>
+    <p class="muted">Ingresa para continuar</p>
+    <label class="field"><i class="ti ti-mail"></i><input id="loginEmail" type="email" placeholder="correo@ejemplo.com"></label>
+    <label class="field"><i class="ti ti-lock"></i><input id="loginPass" type="password" placeholder="Contraseña"><button class="icon-btn small" data-eye="loginPass" aria-label="Mostrar contraseña"><i class="ti ti-eye"></i></button></label>
+    <p class="error" id="loginErr"></p>
+    <button class="link end" data-go="recover">¿Olvidaste tu contraseña?</button>
+    <button class="btn" id="loginBtn">Iniciar sesión</button>
+    <button class="btn ghost" data-toast="Conectando con Google…"><i class="ti ti-brand-google"></i> Continuar con Google</button>
+    <button class="link" data-go="register">¿Sin cuenta? Regístrate</button>
+  </section>
+
+  <!-- 04 Registro -->
+  <section class="screen" id="register">
+    <button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button>
+    <h2>Crea tu cuenta</h2>
+    <label class="field"><i class="ti ti-user"></i><input id="regName" placeholder="Nombre completo"></label>
+    <label class="field"><i class="ti ti-mail"></i><input id="regEmail" type="email" placeholder="Correo"></label>
+    <label class="field"><i class="ti ti-phone"></i><input id="regPhone" type="tel" placeholder="Teléfono"></label>
+    <label class="field"><i class="ti ti-lock"></i><input id="regPass" type="password" placeholder="Contraseña (mínimo 6)"></label>
+    <label class="field"><i class="ti ti-lock-check"></i><input id="regPass2" type="password" placeholder="Confirmar contraseña"></label>
+    <label class="check"><input type="checkbox" id="regTerms"> Acepto los términos y condiciones</label>
+    <p class="error" id="regErr"></p>
+    <button class="btn" id="regBtn">Registrarme</button>
+  </section>
+
+  <!-- 05 Recuperar contraseña -->
+  <section class="screen" id="recover">
+    <button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button>
+    <div class="center">
+      <div class="logo round"><i class="ti ti-lock-question"></i></div>
+      <h2>Recupera tu acceso</h2>
+      <p class="muted">Te enviaremos un enlace a tu correo.</p>
+    </div>
+    <label class="field"><i class="ti ti-mail"></i><input id="recEmail" type="email" placeholder="correo@ejemplo.com"></label>
+    <p class="error" id="recErr"></p>
+    <button class="btn" id="recBtn">Enviar enlace</button>
+  </section>
+
+  <!-- 06 Home -->
+  <section class="screen has-nav" data-nav="home" id="home">
+    <header class="row">
+      <div><small class="muted">Entregar en</small><h3>Mi casa <i class="ti ti-chevron-down"></i></h3></div>
+      <button class="icon-btn" data-go="notifications" aria-label="Notificaciones"><i class="ti ti-bell"></i><span class="dot" id="bellDot"></span></button>
+    </header>
+    <button class="field fake" data-go="search"><i class="ti ti-search"></i><span>Buscar platos</span></button>
+    <button class="promo" data-go="multimedia"><b>Anhelo el Cafetazo</b><span>Descubre nuestra publicidad <i class="ti ti-player-play"></i></span></button>
+    <div class="row"><h3>Populares</h3><button class="link" data-go="categories">Ver categorías</button></div>
+    <div class="list" id="homeList"></div>
+  </section>
+
+  <!-- 07 Categorías -->
+  <section class="screen has-nav" data-nav="categories" id="categories">
+    <h2>Categorías</h2>
+    <div class="grid2" id="catGrid"></div>
+  </section>
+
+  <!-- 08 Listado -->
+  <section class="screen has-nav" data-nav="categories" id="list">
+    <header class="row"><button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button><h3 id="listTitle">Restaurantes</h3><button class="icon-btn" data-go="search" aria-label="Filtros"><i class="ti ti-adjustments"></i></button></header>
+    <div class="list" id="listItems"></div>
+  </section>
+
+  <!-- 09 Detalle -->
+  <section class="screen" id="detail">
+    <button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button>
+    <div class="hero" id="dIcon"></div>
+    <div class="row"><h2 id="dName"></h2><h2 id="dPrice"></h2></div>
+    <p class="muted" id="dRest"></p>
+    <p class="muted">Tamaño</p>
+    <div class="chips" id="sizeChips">
+      <button class="chip" data-size="0.8">Personal</button>
+      <button class="chip on" data-size="1">Mediana</button>
+      <button class="chip" data-size="1.5">Familiar</button>
+    </div>
+    <div class="row"><span class="muted">Cantidad</span><div class="qty"><button data-qty="-1" aria-label="Menos"><i class="ti ti-minus"></i></button><b id="qtyVal">1</b><button data-qty="1" aria-label="Más"><i class="ti ti-plus"></i></button></div></div>
+    <button class="btn" id="addBtn">Agregar al carrito</button>
+  </section>
+
+  <!-- 10 Búsqueda y filtros -->
+  <section class="screen has-nav" data-nav="home" id="search">
+    <header class="row"><button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button>
+      <label class="field grow"><i class="ti ti-search"></i><input id="q" placeholder="Pizza, sushi, postres"></label></header>
+    <div class="chips" id="sortChips">
+      <button class="chip on" data-sort="pop">Popular</button>
+      <button class="chip" data-sort="time">Más rápido</button>
+      <button class="chip" data-sort="price">Más barato</button>
+    </div>
+    <div class="row"><span>Solo envío gratis</span><button class="switch" id="freeSw" role="switch" aria-checked="false" aria-label="Solo envío gratis"></button></div>
+    <div class="row"><span class="muted">Calificación mínima</span><b id="rateVal">4.0</b></div>
+    <input type="range" id="rate" min="3" max="5" step="0.1" value="4">
+    <div class="list" id="searchItems"></div>
+  </section>
+
+  <!-- 11 Carrito -->
+  <section class="screen has-nav" data-nav="cart" id="cart">
+    <h2>Tu carrito</h2>
+    <div class="list" id="cartItems"></div>
+    <div class="totals" id="cartTotals"></div>
+    <button class="btn" id="toCheckout">Ir a pagar</button>
+  </section>
+
+  <!-- 12 Pago -->
+  <section class="screen" id="checkout">
+    <header class="row"><button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button><h3>Pago</h3><span></span></header>
+    <p class="muted">Dirección de entrega</p>
+    <label class="field"><i class="ti ti-map-pin"></i><input id="addr" value="Av. Principal 123"></label>
+    <p class="muted">Método de pago</p>
+    <div class="list" id="payList">
+      <button class="card on" data-pay="card"><i class="ti ti-credit-card"></i><span class="grow">Tarjeta terminada en 4417</span></button>
+      <button class="card" data-pay="cash"><i class="ti ti-cash"></i><span class="grow">Efectivo</span></button>
+    </div>
+    <label class="field"><i class="ti ti-note"></i><input id="note" placeholder="Notas para el repartidor"></label>
+    <div class="totals" id="payTotals"></div>
+    <p class="error" id="payErr"></p>
+    <button class="btn" id="payBtn">Confirmar pedido</button>
+  </section>
+
+  <!-- 13 Confirmación -->
+  <section class="screen" id="confirm">
+    <div class="center">
+      <div class="logo round ok"><i class="ti ti-check"></i></div>
+      <h2>Pedido confirmado</h2>
+      <p class="muted" id="orderInfo"></p>
+      <div class="card"><i class="ti ti-motorbike"></i><span class="grow">Carlos va por tu pedido</span></div>
+    </div>
+    <button class="btn" data-toast="Tu pedido va en camino">Ver seguimiento</button>
+    <button class="btn ghost" data-go="home">Volver al inicio</button>
+  </section>
+
+  <!-- 14 Notificaciones -->
+  <section class="screen has-nav" data-nav="home" id="notifications">
+    <header class="row"><button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button><h3>Notificaciones</h3><button class="link" id="readAll">Marcar leídas</button></header>
+    <div class="list" id="notiList"></div>
+  </section>
+
+  <!-- 15 Perfil -->
+  <section class="screen has-nav" data-nav="profile" id="profile">
+    <div class="center tight">
+      <div class="avatar" id="avatar">AM</div>
+      <h3 id="pName">Ana Morales</h3>
+      <p class="muted" id="pMail">ana@ejemplo.com</p>
+    </div>
+    <div class="card"><i class="ti ti-bell"></i><span class="grow">Notificaciones</span><button class="switch on" id="notiSw" role="switch" aria-checked="true" aria-label="Notificaciones"></button></div>
+    <div class="card"><i class="ti ti-moon"></i><span class="grow">Modo oscuro</span><button class="switch" id="darkSw" role="switch" aria-checked="false" aria-label="Modo oscuro"></button></div>
+    <button class="card" data-toast="Tus pedidos aparecerán aquí"><i class="ti ti-history"></i><span class="grow">Mis pedidos</span><i class="ti ti-chevron-right"></i></button>
+    <button class="card" data-toast="Aún no tienes favoritos"><i class="ti ti-heart"></i><span class="grow">Favoritos</span><i class="ti ti-chevron-right"></i></button>
+    <button class="btn ghost" data-go="welcome">Cerrar sesión</button>
+  </section>
+
+  <!-- 16 Multimedia -->
+  <section class="screen" id="multimedia">
+    <header class="row"><button class="icon-btn" data-back aria-label="Volver"><i class="ti ti-arrow-left"></i></button><h3>Conoce nuestra marca</h3></header>
+    <h2>Anhelo el Cafetazo</h2>
+    <p class="muted">Nuestra publicidad audiovisual</p>
+    <article class="media-card"><h3>Video comercial</h3><video controls playsinline preload="metadata" src="media/video-comercial.mp4"></video></article>
+    <article class="media-card"><h3>Cuña publicitaria</h3><audio controls preload="metadata" src="media/cuna.mp3"></audio></article>
+    <!-- Agregar aquí el video de animación del logo cuando esté disponible. -->
+  </section>
+
+  <nav class="nav" id="nav" hidden></nav>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
